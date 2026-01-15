@@ -1,0 +1,150 @@
+<!-- index.html -->
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Asistentes a Eventos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- NAVEGACIÓN -->
+        <nav class="navbar">
+            <div class="nav-brand">🎪 Gestión de Eventos</div>
+            <div class="nav-links">
+                <button class="nav-btn" id="navBtnUsuario">👥 Usuario</button>
+                <button class="nav-btn" id="navBtnAdmin">⚙️ Admin</button>
+            </div>
+        </nav>
+
+        <!-- PANEL USUARIO -->
+        <div id="panelUsuario" class="seccion-admin activo">
+            <div class="seccion-titulo">
+                <h2>Registro de Asistentes</h2>
+            </div>
+
+            <!-- Info del Evento -->
+            <div id="infoEvento" class="contenedor"></div>
+
+            <!-- Formulario Registro -->
+            <div class="form-contenedor">
+                <h3>Registrar como Asistente</h3>
+                <form id="formRegistroAsistente">
+                    <div class="form-grupo">
+                        <label>Cédula:</label>
+                        <input type="text" id="registroCedula" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Nombre:</label>
+                        <input type="text" id="registroNombre" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Correo:</label>
+                        <input type="email" id="registroCorreo" required>
+                    </div>
+                    <div class="form-grupo">
+                        <label>Teléfono (Opcional):</label>
+                        <input type="tel" id="registroTelefono">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar</button>
+                </form>
+            </div>
+
+            <!-- Notificaciones -->
+            <div class="contenedor">
+                <h3>📢 Notificaciones</h3>
+                <div id="notificacionesUsuario"></div>
+            </div>
+
+            <!-- Asistentes Confirmados -->
+            <div class="contenedor">
+                <h3>✓ Asistentes Confirmados</h3>
+                <div id="listadoConfirmados"></div>
+            </div>
+        </div>
+
+        <!-- PANEL ADMIN -->
+        <div id="panelAdmin" class="seccion-admin">
+            <div class="seccion-titulo">
+                <h2>Panel de Administración</h2>
+            </div>
+
+            <!-- Tabs Admin -->
+            <div class="admin-tabs">
+                <button class="tab-btn activo" onclick="document.querySelectorAll('.admin-seccion').forEach(s => s.classList.remove('activo')); document.getElementById('adminEventos').classList.add('activo')">📅 Eventos</button>
+                <button class="tab-btn" onclick="document.querySelectorAll('.admin-seccion').forEach(s => s.classList.remove('activo')); document.getElementById('adminAsistentes').classList.add('activo')">👥 Asistentes</button>
+                <button class="tab-btn" onclick="document.querySelectorAll('.admin-seccion').forEach(s => s.classList.remove('activo')); document.getElementById('adminNotificaciones').classList.add('activo')">📢 Notificaciones</button>
+            </div>
+
+            <!-- Crear Evento -->
+            <div id="adminEventos" class="admin-seccion activo">
+                <div class="form-contenedor">
+                    <h3>Crear Nuevo Evento</h3>
+                    <form id="formCrearEvento">
+                        <div class="form-grupo">
+                            <label>Nombre del Evento:</label>
+                            <input type="text" id="eventoNombre" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label>Descripción:</label>
+                            <textarea id="eventoDescripcion" required></textarea>
+                        </div>
+                        <div class="form-grupo">
+                            <label>Fecha:</label>
+                            <input type="date" id="eventoFecha" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label>Hora:</label>
+                            <input type="time" id="eventoHora" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label>Lugar:</label>
+                            <input type="text" id="eventoLugar" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label>Aforo (Capacidad):</label>
+                            <input type="number" id="eventoAforo" required min="1">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Crear Evento</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Gestión Asistentes -->
+            <div id="adminAsistentes" class="admin-seccion">
+                <div class="contenedor">
+                    <h3>Estadísticas</h3>
+                    <div id="estadisticasEvento"></div>
+                </div>
+
+                <div class="contenedor">
+                    <h3>Listado de Asistentes</h3>
+                    <div id="listadoAsistentes"></div>
+                </div>
+            </div>
+
+            <!-- Notificaciones -->
+            <div id="adminNotificaciones" class="admin-seccion">
+                <div class="form-contenedor">
+                    <h3>Enviar Notificación</h3>
+                    <form id="formNotificacion">
+                        <div class="form-grupo">
+                            <label>Título:</label>
+                            <input type="text" id="notifTitulo" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label>Contenido:</label>
+                            <textarea id="notifContenido" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./dist/index.js"></script>
+</body>
+</html>
